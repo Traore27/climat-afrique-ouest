@@ -3,11 +3,11 @@ services:
     image: postgres:16
     container_name: climat_postgres
     environment:
-      POSTGRES_USER: data
-      POSTGRES_PASSWORD: data
-      POSTGRES_DB: climat
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5440:5432"
+      - "${POSTGRES_PORT}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 

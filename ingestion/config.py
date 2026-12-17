@@ -1,4 +1,10 @@
+import os
 from datetime import date, timedelta
+
+from dotenv import load_dotenv
+
+# Lire le fichier .env et mettre ses variables en mémoire
+load_dotenv()
 
 # Adresse de l'API d'historique météo (gratuite, sans clé)
 URL_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
@@ -30,13 +36,15 @@ VILLES = [
     {"ville": "Dakar",        "latitude": 14.69, "longitude": -17.44},
 ]
 
-# Adresse de connexion à PostgreSQL (temporaire : on la déplacera dans un .env)
-DB_URL = "postgresql+psycopg2://data:data@localhost:5440/climat"
+# Adresse de connexion à PostgreSQL, construite à partir du fichier .env
+DB_URL = (
+    f"postgresql+psycopg2://{os.getenv('POSTGRES_USER')}:{os.getenv('POSTGRES_PASSWORD')}"
+    f"@{os.getenv('POSTGRES_HOST')}:{os.getenv('POSTGRES_PORT')}/{os.getenv('POSTGRES_DB')}"
+)
 
 
 # Petit test : ce bloc ne s'exécute que si on lance CE fichier directement
 if __name__ == "__main__":
     print("Période :", DATE_DEBUT, "→", DATE_FIN)
-    print("Nombre de variables :", len(VARIABLES))
     print("Nombre de villes :", len(VILLES))
-    print("Première ville :", VILLES[0])
+    print("Base lue dans .env :", os.getenv("POSTGRES_DB"), "sur le port", os.getenv("POSTGRES_PORT"))
