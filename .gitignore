@@ -1,0 +1,11 @@
+# Environnement Python (lourd et propre à ton PC)
+.venv/
+__pycache__/
+
+# Secrets (mots de passe)
+.env
+
+# Fichiers générés par dbt
+dbt_climat/target/
+dbt_climat/logs/
+dbt_climat/dbt_packages/
