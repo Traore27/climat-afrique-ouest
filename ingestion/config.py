@@ -1,10 +1,9 @@
 from datetime import date, timedelta
 
-# Adresse de l'API d'historique météo (gratuite sans clé)
+# Adresse de l'API d'historique météo (gratuite, sans clé)
 URL_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 
-# Période : du 1er janvier 2021 à il y a 7 jours
-# (l'historique a quelques jours de retard sur aujourd'hui)
+# Période : du 1er janvier 2021 jusqu'à il y a 7 jours
 DATE_DEBUT = "2021-01-01"
 DATE_FIN = (date.today() - timedelta(days=7)).isoformat()
 
@@ -17,7 +16,7 @@ VARIABLES = [
     "wind_speed_10m_max",
 ]
 
-# Les 10 villes suivies (une liste de dictionnaires)
+# Les 10 villes suivies
 VILLES = [
     {"ville": "Abidjan",      "latitude": 5.36,  "longitude": -4.01},
     {"ville": "Yamoussoukro", "latitude": 6.82,  "longitude": -5.28},
@@ -30,3 +29,14 @@ VILLES = [
     {"ville": "Bamako",       "latitude": 12.64, "longitude": -8.00},
     {"ville": "Dakar",        "latitude": 14.69, "longitude": -17.44},
 ]
+
+# Adresse de connexion à PostgreSQL (temporaire : on la déplacera dans un .env)
+DB_URL = "postgresql+psycopg2://data:data@localhost:5440/climat"
+
+
+# Petit test : ce bloc ne s'exécute que si on lance CE fichier directement
+if __name__ == "__main__":
+    print("Période :", DATE_DEBUT, "→", DATE_FIN)
+    print("Nombre de variables :", len(VARIABLES))
+    print("Nombre de villes :", len(VILLES))
+    print("Première ville :", VILLES[0])
